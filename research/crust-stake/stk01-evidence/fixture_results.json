@@ -1,0 +1,1636 @@
+{
+  "test_suite": "STK-01 boundary fixtures",
+  "total": 68,
+  "passed": 68,
+  "failed": 0,
+  "results": [
+    {
+      "name": "delegate_units_zero",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 0,
+        "units": 0
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 0
+      },
+      "expected_error": 6001,
+      "actual_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 0
+      },
+      "actual_error": 6001,
+      "passed": true,
+      "description": "delegate with units=0 should fail (error 6001)"
+    },
+    {
+      "name": "release_units_zero",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 50,
+        "units": 0
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 50
+      },
+      "expected_error": 6004,
+      "actual_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 50
+      },
+      "actual_error": 6004,
+      "passed": true,
+      "description": "release with units=0 should fail (error 6004)"
+    },
+    {
+      "name": "delegate_units_one",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 0,
+        "units": 1
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 1
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 1
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "delegate with units=1 should succeed"
+    },
+    {
+      "name": "release_units_one",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 50,
+        "units": 1
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 49
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 49
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "release with units=1 should succeed"
+    },
+    {
+      "name": "delegate_units_exact_remaining",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 60,
+        "units": 40
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 100
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 100
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "delegate with units = total - delegated (exact remaining) should succeed"
+    },
+    {
+      "name": "release_units_exact_delegated",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 50,
+        "units": 50
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 0
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 0
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "release with units = delegated (exact) should succeed"
+    },
+    {
+      "name": "delegate_units_over_remaining",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 60,
+        "units": 41
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 60
+      },
+      "expected_error": 6002,
+      "actual_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 60
+      },
+      "actual_error": 6002,
+      "passed": true,
+      "description": "delegate with units = remaining + 1 should fail (error 6002)"
+    },
+    {
+      "name": "release_units_over_delegated",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 50,
+        "units": 51
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 50
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 50
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "release with units = delegated + 1 should fail (error 6005)"
+    },
+    {
+      "name": "open_total_zero",
+      "action": "open",
+      "inputs": {
+        "owner": 12345,
+        "total": 0
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 0,
+        "delegated": 0
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 0,
+        "delegated": 0
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "open with total=0 should succeed (delegated=0)"
+    },
+    {
+      "name": "delegate_after_total_zero",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 0,
+        "delegated": 0,
+        "units": 1
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 0,
+        "delegated": 0
+      },
+      "expected_error": 6002,
+      "actual_state": {
+        "owner": 12345,
+        "total": 0,
+        "delegated": 0
+      },
+      "actual_error": 6002,
+      "passed": true,
+      "description": "delegate after total=0 should fail (no remaining)"
+    },
+    {
+      "name": "open_total_one",
+      "action": "open",
+      "inputs": {
+        "owner": 12345,
+        "total": 1
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 1,
+        "delegated": 0
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 1,
+        "delegated": 0
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "open with total=1 should succeed"
+    },
+    {
+      "name": "open_total_u64_max",
+      "action": "open",
+      "inputs": {
+        "owner": 12345,
+        "total": 18446744073709551615
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 18446744073709551615,
+        "delegated": 0
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 18446744073709551615,
+        "delegated": 0
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "open with total=u64::MAX should succeed"
+    },
+    {
+      "name": "delegate_full_u64_max",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 18446744073709551615,
+        "delegated": 0,
+        "units": 18446744073709551615
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 18446744073709551615,
+        "delegated": 18446744073709551615
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 18446744073709551615,
+        "delegated": 18446744073709551615
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "delegate full u64::MAX should succeed"
+    },
+    {
+      "name": "delegate_u64_max_plus_one",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 18446744073709551615,
+        "delegated": 0,
+        "units": 18446744073709551616
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 18446744073709551615,
+        "delegated": 0
+      },
+      "expected_error": 6002,
+      "actual_state": {
+        "owner": 12345,
+        "total": 18446744073709551615,
+        "delegated": 0
+      },
+      "actual_error": 6002,
+      "passed": true,
+      "description": "delegate u64::MAX+1 should fail (exceeds remaining)"
+    },
+    {
+      "name": "delegate_then_release_zero",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 0,
+        "units": 75
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 75
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 75
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "delegate 75 units (step 1 of round-trip)"
+    },
+    {
+      "name": "release_back_to_zero",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 75,
+        "units": 75
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 0
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 0
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "release all 75 units back to zero (step 2 of round-trip)"
+    },
+    {
+      "name": "delegate_wrong_owner",
+      "action": "delegate",
+      "inputs": {
+        "record_owner": 12345,
+        "caller_owner": 99999,
+        "total": 100,
+        "delegated": 0,
+        "units": 10
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 0
+      },
+      "expected_error": 6000,
+      "actual_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 0
+      },
+      "actual_error": 6000,
+      "passed": true,
+      "description": "delegate with wrong owner should fail (error 6000)"
+    },
+    {
+      "name": "release_wrong_owner",
+      "action": "release",
+      "inputs": {
+        "record_owner": 12345,
+        "caller_owner": 99999,
+        "total": 100,
+        "delegated": 50,
+        "units": 10
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 50
+      },
+      "expected_error": 6003,
+      "actual_state": {
+        "owner": 12345,
+        "total": 100,
+        "delegated": 50
+      },
+      "actual_error": 6003,
+      "passed": true,
+      "description": "release with wrong owner should fail (error 6003)"
+    },
+    {
+      "name": "random_seq_0_step_0",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 0,
+        "units": 25
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 25
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 25
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 0, step 0: delegate 25 units"
+    },
+    {
+      "name": "random_seq_0_step_1",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 25,
+        "units": 250
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 25
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 25
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 0, step 1: release 250 units"
+    },
+    {
+      "name": "random_seq_0_step_2",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 25,
+        "units": 142
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 167
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 167
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 0, step 2: delegate 142 units"
+    },
+    {
+      "name": "random_seq_0_step_3",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 167,
+        "units": 558
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 167
+      },
+      "expected_error": 6002,
+      "actual_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 167
+      },
+      "actual_error": 6002,
+      "passed": true,
+      "description": "Random sequence 0, step 3: delegate 558 units"
+    },
+    {
+      "name": "random_seq_0_step_4",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 167,
+        "units": 604
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 167
+      },
+      "expected_error": 6002,
+      "actual_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 167
+      },
+      "actual_error": 6002,
+      "passed": true,
+      "description": "Random sequence 0, step 4: delegate 604 units"
+    },
+    {
+      "name": "random_seq_0_step_5",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 167,
+        "units": 32
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 135
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 135
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 0, step 5: release 32 units"
+    },
+    {
+      "name": "random_seq_0_step_6",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 135,
+        "units": 95
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 230
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 230
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 0, step 6: delegate 95 units"
+    },
+    {
+      "name": "random_seq_0_step_7",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 230,
+        "units": 238
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 468
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 468
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 0, step 7: delegate 238 units"
+    },
+    {
+      "name": "random_seq_0_step_8",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 468,
+        "units": 574
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 468
+      },
+      "expected_error": 6002,
+      "actual_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 468
+      },
+      "actual_error": 6002,
+      "passed": true,
+      "description": "Random sequence 0, step 8: delegate 574 units"
+    },
+    {
+      "name": "random_seq_0_step_9",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 468,
+        "units": 665
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 468
+      },
+      "expected_error": 6002,
+      "actual_state": {
+        "owner": 12345,
+        "total": 655,
+        "delegated": 468
+      },
+      "actual_error": 6002,
+      "passed": true,
+      "description": "Random sequence 0, step 9: delegate 665 units"
+    },
+    {
+      "name": "random_seq_1_step_0",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 0,
+        "units": 225
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 0
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 0
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 1, step 0: release 225 units"
+    },
+    {
+      "name": "random_seq_1_step_1",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 0,
+        "units": 603
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 0
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 0
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 1, step 1: release 603 units"
+    },
+    {
+      "name": "random_seq_1_step_2",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 0,
+        "units": 6
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 0
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 0
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 1, step 2: release 6 units"
+    },
+    {
+      "name": "random_seq_1_step_3",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 0,
+        "units": 714
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 714
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 714
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 1, step 3: delegate 714 units"
+    },
+    {
+      "name": "random_seq_1_step_4",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 714,
+        "units": 348
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 366
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 366
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 1, step 4: release 348 units"
+    },
+    {
+      "name": "random_seq_1_step_5",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 366,
+        "units": 159
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 207
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 207
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 1, step 5: release 159 units"
+    },
+    {
+      "name": "random_seq_1_step_6",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 207,
+        "units": 344
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 551
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 551
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 1, step 6: delegate 344 units"
+    },
+    {
+      "name": "random_seq_1_step_7",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 551,
+        "units": 94
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 645
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 645
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 1, step 7: delegate 94 units"
+    },
+    {
+      "name": "random_seq_1_step_8",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 645,
+        "units": 99
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 546
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 546
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 1, step 8: release 99 units"
+    },
+    {
+      "name": "random_seq_1_step_9",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 546,
+        "units": 352
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 194
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 719,
+        "delegated": 194
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 1, step 9: release 352 units"
+    },
+    {
+      "name": "random_seq_2_step_0",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 0,
+        "units": 44
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 0
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 0
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 2, step 0: release 44 units"
+    },
+    {
+      "name": "random_seq_2_step_1",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 0,
+        "units": 549
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 0
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 0
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 2, step 1: release 549 units"
+    },
+    {
+      "name": "random_seq_2_step_2",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 0,
+        "units": 387
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 387
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 387
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 2, step 2: delegate 387 units"
+    },
+    {
+      "name": "random_seq_2_step_3",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 387,
+        "units": 565
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 387
+      },
+      "expected_error": 6002,
+      "actual_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 387
+      },
+      "actual_error": 6002,
+      "passed": true,
+      "description": "Random sequence 2, step 3: delegate 565 units"
+    },
+    {
+      "name": "random_seq_2_step_4",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 387,
+        "units": 370
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 17
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 17
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 2, step 4: release 370 units"
+    },
+    {
+      "name": "random_seq_2_step_5",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 17,
+        "units": 71
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 88
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 88
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 2, step 5: delegate 71 units"
+    },
+    {
+      "name": "random_seq_2_step_6",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 88,
+        "units": 233
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 321
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 321
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 2, step 6: delegate 233 units"
+    },
+    {
+      "name": "random_seq_2_step_7",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 321,
+        "units": 81
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 240
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 240
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 2, step 7: release 81 units"
+    },
+    {
+      "name": "random_seq_2_step_8",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 240,
+        "units": 103
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 343
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 343
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 2, step 8: delegate 103 units"
+    },
+    {
+      "name": "random_seq_2_step_9",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 343,
+        "units": 284
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 59
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 619,
+        "delegated": 59
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 2, step 9: release 284 units"
+    },
+    {
+      "name": "random_seq_3_step_0",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 0,
+        "units": 83
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 0
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 0
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 3, step 0: release 83 units"
+    },
+    {
+      "name": "random_seq_3_step_1",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 0,
+        "units": 181
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 0
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 0
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 3, step 1: release 181 units"
+    },
+    {
+      "name": "random_seq_3_step_2",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 0,
+        "units": 343
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 343
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 343
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 3, step 2: delegate 343 units"
+    },
+    {
+      "name": "random_seq_3_step_3",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 343,
+        "units": 359
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 343
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 343
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 3, step 3: release 359 units"
+    },
+    {
+      "name": "random_seq_3_step_4",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 343,
+        "units": 311
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 343
+      },
+      "expected_error": 6002,
+      "actual_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 343
+      },
+      "actual_error": 6002,
+      "passed": true,
+      "description": "Random sequence 3, step 4: delegate 311 units"
+    },
+    {
+      "name": "random_seq_3_step_5",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 343,
+        "units": 273
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 343
+      },
+      "expected_error": 6002,
+      "actual_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 343
+      },
+      "actual_error": 6002,
+      "passed": true,
+      "description": "Random sequence 3, step 5: delegate 273 units"
+    },
+    {
+      "name": "random_seq_3_step_6",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 343,
+        "units": 83
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 426
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 426
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 3, step 6: delegate 83 units"
+    },
+    {
+      "name": "random_seq_3_step_7",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 426,
+        "units": 194
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 232
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 232
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 3, step 7: release 194 units"
+    },
+    {
+      "name": "random_seq_3_step_8",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 232,
+        "units": 473
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 232
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 232
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 3, step 8: release 473 units"
+    },
+    {
+      "name": "random_seq_3_step_9",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 232,
+        "units": 350
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 232
+      },
+      "expected_error": 6002,
+      "actual_state": {
+        "owner": 12345,
+        "total": 465,
+        "delegated": 232
+      },
+      "actual_error": 6002,
+      "passed": true,
+      "description": "Random sequence 3, step 9: delegate 350 units"
+    },
+    {
+      "name": "random_seq_4_step_0",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 0,
+        "units": 117
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 117
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 117
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 4, step 0: delegate 117 units"
+    },
+    {
+      "name": "random_seq_4_step_1",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 117,
+        "units": 161
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 278
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 278
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 4, step 1: delegate 161 units"
+    },
+    {
+      "name": "random_seq_4_step_2",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 278,
+        "units": 137
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 141
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 141
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 4, step 2: release 137 units"
+    },
+    {
+      "name": "random_seq_4_step_3",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 141,
+        "units": 108
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 249
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 249
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 4, step 3: delegate 108 units"
+    },
+    {
+      "name": "random_seq_4_step_4",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 249,
+        "units": 108
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 141
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 141
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 4, step 4: release 108 units"
+    },
+    {
+      "name": "random_seq_4_step_5",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 141,
+        "units": 202
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 141
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 141
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 4, step 5: release 202 units"
+    },
+    {
+      "name": "random_seq_4_step_6",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 141,
+        "units": 73
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 68
+      },
+      "expected_error": null,
+      "actual_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 68
+      },
+      "actual_error": null,
+      "passed": true,
+      "description": "Random sequence 4, step 6: release 73 units"
+    },
+    {
+      "name": "random_seq_4_step_7",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 68,
+        "units": 71
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 68
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 68
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 4, step 7: release 71 units"
+    },
+    {
+      "name": "random_seq_4_step_8",
+      "action": "delegate",
+      "inputs": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 68,
+        "units": 287
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 68
+      },
+      "expected_error": 6002,
+      "actual_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 68
+      },
+      "actual_error": 6002,
+      "passed": true,
+      "description": "Random sequence 4, step 8: delegate 287 units"
+    },
+    {
+      "name": "random_seq_4_step_9",
+      "action": "release",
+      "inputs": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 68,
+        "units": 299
+      },
+      "expected_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 68
+      },
+      "expected_error": 6005,
+      "actual_state": {
+        "owner": 12345,
+        "total": 333,
+        "delegated": 68
+      },
+      "actual_error": 6005,
+      "passed": true,
+      "description": "Random sequence 4, step 9: release 299 units"
+    }
+  ]
+}

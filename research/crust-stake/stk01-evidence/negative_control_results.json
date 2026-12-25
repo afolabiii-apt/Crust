@@ -1,0 +1,38 @@
+[
+  {
+    "name": "drop_remaining_check",
+    "status": "CAUGHT",
+    "caught_by": "prover (proof failure)",
+    "expected": "prover should catch this (invariant 'delegated <= total' will fail)"
+  },
+  {
+    "name": "drop_owner_check_delegate",
+    "status": "NOT_CAUGHT",
+    "caught_by": "fixtures only",
+    "expected": "prover should catch this (invariant 'owner == old(owner)' will fail)"
+  },
+  {
+    "name": "drop_units_positive_delegate",
+    "status": "NOT_CAUGHT",
+    "caught_by": "fixtures only",
+    "expected": "prover may NOT catch this (only fixtures will catch units=0)"
+  },
+  {
+    "name": "wrong_delegate_arithmetic",
+    "status": "CAUGHT",
+    "caught_by": "prover (proof failure)",
+    "expected": "prover should catch this (ensure 'delegated == old(delegated) + units' will fail)"
+  },
+  {
+    "name": "wrong_release_arithmetic",
+    "status": "CAUGHT",
+    "caught_by": "prover (proof failure)",
+    "expected": "prover should catch this (ensure 'delegated == old(delegated) - units' will fail)"
+  },
+  {
+    "name": "drop_always_delegated_le_total",
+    "status": "NOT_CAUGHT",
+    "caught_by": "fixtures only",
+    "expected": "prover should catch this (invariant missing)"
+  }
+]
