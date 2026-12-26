@@ -1,0 +1,180 @@
+// Bitcoin block-header representation for inert synthetic fixtures
+// BTC-R3: Inert Bitcoin data representation and round-trip evidence
+//
+// Implements bounded native Crust representation for the 80-byte Bitcoin
+// block header fields. All data is synthetic and inert - no real blockchain
+// data, no validation, no consensus assurance.
+
+// Block header field offsets (little-endian)
+// Version:      bytes 0-3   (4 bytes LE)
+// Prev block:   bytes 4-35  (32 bytes, raw)
+// Merkle root:  bytes 36-67 (32 bytes, raw)
+// Timestamp:    bytes 68-71 (4 bytes LE)
+// Bits:         bytes 72-75 (4 bytes LE)
+// Nonce:        bytes 76-79 (4 bytes LE)
+
+// Extract version field from 80-byte header (bytes 0-3, LE)
+fn header_version(header0: u64, header1: u64, header2: u64, header3: u64) -> u64 {
+    // Version is at offset 0, 4 bytes little-endian
+    // header0 contains bytes 0-7, so version = header0 & 0xFFFFFFFF
+    // Since Crust doesn't have bitwise ops, use modulo
+    header0 % 4294967296  // 0x100000000
+}
+
+// Extract timestamp field from 80-byte header (bytes 68-71, LE)
+// header8 contains bytes 64-71, so timestamp = (header8 / 4294967296) is wrong
+// Actually: bytes 68-71 are at offset 68, which is byte 4 of header8 (bytes 64-71)
+// timestamp = (header8 / (256^4)) % (256^4) = (header8 / 4294967296) % 4294967296
+fn header_timestamp(header8: u64) -> u64 {
+    // header8 contains bytes 64-71
+    // bytes 68-71 are the upper 4 bytes of header8
+    // In little-endian, byte 64 is least significant
+    // So bytes 68-71 = (header8 / 256^4) = (header8 / 4294967296)
+    header8 / 4294967296
+}
+
+// Extract bits field from 80-byte header (bytes 72-75, LE)
+// header9 contains bytes 72-79, so bits = header9 % 4294967296
+fn header_bits(header9: u64) -> u64 {
+    header9 % 4294967296  // 0x100000000
+}
+
+// Extract nonce field from 80-byte header (bytes 76-79, LE)
+// header9 contains bytes 72-79, so nonce = header9 / 4294967296
+fn header_nonce(header9: u64) -> u64 {
+    header9 / 4294967296
+}
+
+// Encode version as 4-byte LE into a u64 (upper 4 bytes = 0)
+fn encode_version(version: u64) -> u64 {
+    version % 4294967296
+}
+
+// Encode timestamp as 4-byte LE into upper 4 bytes of u64
+fn encode_timestamp(timestamp: u64) -> u64 {
+    (timestamp % 4294967296) * 4294967296
+}
+
+// Encode bits as 4-byte LE into a u64 (upper 4 bytes = 0)
+fn encode_bits(bits: u64) -> u64 {
+    bits % 4294967296
+}
+
+// Encode nonce as 4-byte LE into upper 4 bytes of u64
+fn encode_nonce(nonce: u64) -> u64 {
+    (nonce % 4294967296) * 4294967296
+}
+
+// Verify round-trip: encode then decode should give original value
+fn version_roundtrip_ok(version: u64) -> bool {
+    let encoded = encode_version(version);
+    let decoded = header_version(encoded, 0, 0, 0);
+    decoded == version % 4294967296
+}
+
+fn timestamp_roundtrip_ok(timestamp: u64) -> bool {
+    let encoded = encode_timestamp(timestamp);
+    let decoded = header_timestamp(encoded);
+    decoded == timestamp % 4294967296
+}
+
+fn bits_roundtrip_ok(bits: u64) -> bool {
+    let encoded = encode_bits(bits);
+    let decoded = header_bits(encoded);
+    decoded == bits % 4294967296
+}
+
+fn nonce_roundtrip_ok(nonce: u64) -> bool {
+    let encoded = encode_nonce(nonce);
+    let decoded = header_nonce(encoded);
+    decoded == nonce % 4294967296
+}
+
+// Check if a 4-byte LE value is canonical (fits in 4 bytes)
+fn is_canonical_u32(value: u64) -> bool {
+    value < 4294967296  // 0x100000000
+}
+
+// Extract byte at position from a u64 (0 = least significant)
+fn byte_at(value: u64, index: u64) -> u64 {
+    if index >= 8 {
+        return 0;
+    }
+    let divisor = power_256(index);
+    (value / divisor) % 256
+}
+
+// Compute 256^power
+fn power_256(power: u64) -> u64 {
+    if power == 0 {
+        return 1;
+    }
+    if power == 1 {
+        return 256;
+    }
+    if power == 2 {
+        return 65536;
+    }
+    if power == 3 {
+        return 16777216;
+    }
+    if power == 4 {
+        return 4294967296;
+    }
+    if power == 5 {
+        return 1099511627776;
+    }
+    if power == 6 {
+        return 281474976710656;
+    }
+    if power == 7 {
+        return 72057594037927936;
+    }
+    return 0;
+}
+
+// Compute LE encoding length for a value
+fn le_encode_len(value: u64) -> u64 {
+    if value < 256 {
+        return 1;
+    }
+    if value < 65536 {
+        return 2;
+    }
+    if value < 16777216 {
+        return 3;
+    }
+    if value < 4294967296 {
+        return 4;
+    }
+    if value < 1099511627776 {
+        return 5;
+    }
+    if value < 281474976710656 {
+        return 6;
+    }
+    if value < 72057594037927936 {
+        return 7;
+    }
+    return 8;
+}
+
+// Verify header field consistency
+// All fields must be canonical u32 (version, timestamp, bits, nonce)
+fn header_fields_canonical(version: u64, timestamp: u64, bits: u64, nonce: u64) -> bool {
+    is_canonical_u32(version) && is_canonical_u32(timestamp) && is_canonical_u32(bits) && is_canonical_u32(nonce)
+}
+
+// Compute a simple hash of header fields for integrity checking
+// (NOT a cryptographic hash - just for round-trip verification)
+fn header_checksum(version: u64, timestamp: u64, bits: u64, nonce: u64) -> u64 {
+    let v = version % 4294967296;
+    let t = timestamp % 4294967296;
+    let b = bits % 4294967296;
+    let n = nonce % 4294967296;
+    
+    // Simple mixing function
+    let sum = v + t + b + n;
+    let prod = ((v % 65536) * (t % 65536) + (b % 65536) * (n % 65536)) % 4294967296;
+    (sum + prod) % 4294967296
+}
